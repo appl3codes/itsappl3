@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home - ItsAppl3</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <nav class="navbar">
+    <h2 class="logo">ItsAppl3</h2>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="merch.html">Merch</a></li>
+      <li><a href="socials.html">Socials</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="mystatus.html">My Status</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+  <main>
+    <section class="hero">
+      <div class="hero-left">
+        <!-- put your avatar image here; use a circular or oval crop -->
+        <div class="hero-left">
+  <img class="portrait" src="https://yt3.googleusercontent.com/1in7IvmROE4Hjq7tjcK7BNbq6ZVN1F9dMFoCzIdF50gTWvGIYEI-JAUwlur02byCnsNdO99r=s160-c-k-c0x00ffffff-no-rj" alt="ItsAppl3 profile">
+</div>
+      </div>
+
+      <div class="hero-right">
+        <h1 class="greeting">Hi, It's <span class="name">ItsAppl3</span></h1>
+
+        <!-- typing area: the script below types whole phrases (no weird joins) -->
+        <h2 class="sub">
+          <span id="typed"></span><span class="cursor">|</span>
+        </h2>
+
+        <p class="bio">
+          Hey!! I'm Appl3. I like to play Rainbow Six Siege, And Clash Royale, I LOVE EDITING! I love listening to music and hanging out with my friends!!
+        </p>
+
+        <div class="row">
+          <div class="merch-btn">
+  <a href="merch.html" class="btn-merch">CHECK OUT MY MERCH</a>
+</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Phrases to cycle through — these are full lines so you won't get "I'm a like..."
+    const phrases = [
+      "I'm a YouTuber",
+      "I like playing games",
+      "I make videos",
+      "I am a coding developer"
+    ];
+
+    const typingDelay = 80;    // ms per character when typing
+    const erasingDelay = 40;   // ms per character when deleting
+    const nextDelay = 1400;    // pause after a phrase is fully typed
+
+    const typedEl = document.getElementById('typed');
+    const cursorEl = document.querySelector('.cursor');
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+      if (!isDeleting) {
+        // type forward
+        typedEl.textContent = current.slice(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          // finished typing
+          isDeleting = true;
+          setTimeout(typeLoop, nextDelay);
+        } else {
+          setTimeout(typeLoop, typingDelay);
+        }
+      } else {
+        // delete backward
+        typedEl.textContent = current.slice(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          // finished deleting -> move to next phrase
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          setTimeout(typeLoop, 300);
+        } else {
+          setTimeout(typeLoop, erasingDelay);
+        }
+      }
+    }
+
+    // blinking cursor (simple CSS fallback if JS disabled)
+    setInterval(() => {
+      cursorEl.style.visibility = (cursorEl.style.visibility === 'hidden') ? 'visible' : 'hidden';
+    }, 550);
+
+    // start after tiny delay
+    setTimeout(typeLoop, 600);
+  </script>
+</body>
+</html>

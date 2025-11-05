@@ -1,0 +1,130 @@
+/* Simple, neat styling inspired by your screenshot */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  padding: 30px 60px;
+}
+
+/* NAV */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom: 40px;
+}
+.logo {
+  color: #d16b6b;
+  font-weight:800;
+  font-size:22px;
+}
+.nav-links {
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+.nav-links a {
+  color:#ddd;
+  text-decoration:none;
+  font-weight:600;
+}
+.nav-links a:hover { color: #d16b6b; }
+
+/* HERO LAYOUT */
+.hero {
+  display:flex;
+  gap:80px;
+  align-items:center;
+  max-width:1200px;
+  margin: 0 auto;
+}
+
+.portrait {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #d16b6b;
+  box-shadow: 0 0 20px rgba(209, 107, 107, 0.3);
+}
+
+/* right text */
+.hero-right { flex:1; }
+
+.greeting {
+  font-size:64px;
+  line-height:0.95;
+  font-weight:800;
+  margin-bottom:8px;
+}
+.greeting .name { color:#d16b6b; }
+
+/* typed line */
+.sub {
+  font-size:36px;
+  font-weight:800;
+  margin-bottom:18px;
+  color:#fff;
+}
+#typed { color:#ef5151; } /* typed text color */
+.cursor {
+  display:inline-block;
+  margin-left:6px;
+  color:#ef5151;
+  font-weight:800;
+}
+
+/* paragraph */
+.bio {
+  color:#d7d7d7;
+  max-width:700px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+/* socials + button row */
+.row {
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+.socials a {
+  color:#ef5151;
+  text-decoration:none;
+  font-size:20px;
+  margin-right:12px;
+}
+.hire-btn {
+  border:2px solid #ef5151;
+  color:#ef5151;
+  padding:10px 26px;
+  border-radius:30px;
+  background:transparent;
+  font-weight:700;
+}
+.hire-btn:hover {
+  background:#ef5151;
+  color:#111;
+}
+/* style.css */
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  padding: 30px 60px;
+
+  /* fade-in effect */
+  opacity: 0;
+  animation: fadeInPage 1s ease forwards;
+}
+
+@keyframes fadeInPage {
+  to { opacity: 1; }
+}
